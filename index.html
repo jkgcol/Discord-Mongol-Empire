@@ -11,10 +11,12 @@
     :root {
       --bg: #000000;
       --surface: rgba(18, 22, 34, 0.72);
+      --surface-hover: rgba(28, 34, 52, 0.88);
       --text: #f5f5f7;
       --sub: #a1a1a6;
       --border: rgba(255, 255, 255, 0.14);
       --blue: #0071e3;
+      --gold: #f5c451;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,6 +27,7 @@
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
+      line-height: 1.5;
     }
 
     .bg-photo {
@@ -41,7 +44,7 @@
       z-index: -1;
       background:
         radial-gradient(circle at 50% 25%, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.88) 70%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.92));
+        linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.94));
     }
 
     header {
@@ -50,7 +53,8 @@
       width: 100%;
       height: 54px;
       background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(18px);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
       border-bottom: 1px solid var(--border);
       z-index: 50;
       display: flex;
@@ -66,9 +70,9 @@
       align-items: center;
     }
 
-    .brand { color: var(--text); text-decoration: none; font-weight: 700; }
-    .links { display: flex; gap: 22px; align-items: center; }
-    .links a { color: var(--sub); text-decoration: none; font-size: 0.85rem; }
+    .brand { color: var(--text); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+    .links { display: flex; gap: 20px; align-items: center; }
+    .links a { color: var(--sub); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
     .links a:hover { color: var(--text); }
 
     .pill-btn {
@@ -91,7 +95,8 @@
 
     .eyebrow {
       color: #d2d2d7;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 14px;
@@ -101,17 +106,21 @@
       font-size: clamp(2.4rem, 7vw, 5.2rem);
       font-weight: 700;
       letter-spacing: -0.04em;
+      line-height: 1.05;
       margin-bottom: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #c7d2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .lead {
       max-width: 600px;
       color: #e5e5ea;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       margin-bottom: 32px;
     }
 
-    .actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
     .btn-primary {
       background: var(--blue);
@@ -120,7 +129,12 @@
       padding: 14px 30px;
       border-radius: 999px;
       font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: transform 0.2s, background 0.2s;
     }
+    .btn-primary:hover { background: #0077ed; transform: scale(1.03); }
 
     .btn-ghost {
       background: rgba(0, 0, 0, 0.55);
@@ -129,12 +143,31 @@
       text-decoration: none;
       padding: 14px 26px;
       border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: background 0.2s;
     }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
 
     section {
       max-width: 1024px;
       margin: 0 auto;
-      padding: 96px 24px;
+      padding: 88px 24px;
+    }
+
+    .sec-title {
+      text-align: center;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .sec-desc {
+      text-align: center;
+      color: var(--sub);
+      margin-bottom: 44px;
+      font-size: 1.05rem;
     }
 
     .grid {
@@ -146,14 +179,95 @@
     .card {
       background: var(--surface);
       backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 32px;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .card:hover { background: var(--surface-hover); transform: translateY(-4px); }
+    .card h3 { margin-bottom: 10px; font-size: 1.22rem; }
+    .card p { color: var(--sub); line-height: 1.6; font-size: 0.95rem; }
+
+    /* 계급표 스타일 */
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .card h3 { margin-bottom: 10px; font-size: 1.25rem; }
-    .card p { color: var(--sub); line-height: 1.6; }
+    .rank-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 26px;
+      flex-wrap: wrap;
+    }
 
+    .rank-name { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .rank-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .badge-gold { background: rgba(245, 196, 81, 0.2); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.4); }
+    .rank-desc { color: var(--sub); font-size: 0.92rem; }
+
+    /* 규칙 리스트 */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .rule-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+    }
+
+    /* FAQ 아코디언 */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    details {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 24px;
+    }
+
+    summary {
+      font-weight: 600;
+      font-size: 1.02rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 1.3rem; color: var(--sub); }
+    details[open] summary::after { content: '−'; }
+    details p { color: var(--sub); margin-top: 12px; font-size: 0.94rem; line-height: 1.6; }
+
+    /* 하단 배너 */
     .cta-box {
       background: var(--surface);
       backdrop-filter: blur(20px);
@@ -162,7 +276,6 @@
       padding: 64px 28px;
       text-align: center;
     }
-
     .cta-box h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 12px; }
     .cta-box p { color: var(--sub); margin-bottom: 28px; }
 
@@ -173,6 +286,10 @@
       color: var(--sub);
       font-size: 0.85rem;
       background: rgba(0, 0, 0, 0.8);
+    }
+
+    @media (max-width: 640px) {
+      .links a:not(.pill-btn) { display: none; }
     }
   </style>
 </head>
@@ -185,6 +302,9 @@
       <a class="brand" href="#">Discord-Mongol-Empire</a>
       <div class="links">
         <a href="#about">소개</a>
+        <a href="#ranks">계급</a>
+        <a href="#rules">규칙</a>
+        <a href="#faq">FAQ</a>
         <a href="https://discord.gg/3ED648xHn" target="_blank" rel="noopener noreferrer" class="pill-btn">입국하기</a>
       </div>
     </nav>
@@ -197,11 +317,13 @@
       <p class="lead">몽골제국 컨셉 디스코드 커뮤니티. 계급, 소통, 이벤트가 있는 서버에 지금 합류하세요.</p>
       <div class="actions">
         <a class="btn-primary" href="https://discord.gg/3ED648xHn" target="_blank" rel="noopener noreferrer">제국으로 입장하기</a>
-        <a class="btn-ghost" href="#about">소개 보기</a>
+        <button class="btn-ghost" type="button" id="copyInviteBtn">초대 링크 복사</button>
       </div>
     </section>
 
     <section id="about">
+      <h2 class="sec-title">제국의 핵심</h2>
+      <p class="sec-desc">단순한 친목을 넘어, 컨셉과 자유로운 소통이 공존합니다.</p>
       <div class="grid">
         <article class="card">
           <h3>👑 제국 계급</h3>
@@ -218,15 +340,110 @@
       </div>
     </section>
 
+    <section id="ranks">
+      <h2 class="sec-title">제국 계급표</h2>
+      <p class="sec-desc">누구나 백성으로 시작해 활약에 따라 높은 지위에 오를 수 있습니다.</p>
+      <div class="rank-list">
+        <div class="rank-item">
+          <div class="rank-name">👑 대칸 (Great Khan) <span class="rank-badge badge-gold">서버 총괄</span></div>
+          <div class="rank-desc">제국의 최고 통치자이자 서버 운영 총책임자</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-name">🦅 만호장 (Tumen) <span class="rank-badge">최고 간부</span></div>
+          <div class="rank-desc">서버 관리, 대형 이벤트 기획 및 제국 질서 유지</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-name">🛡️ 천호장 (Mingghan) <span class="rank-badge">관리진</span></div>
+          <div class="rank-desc">채널 안내, 신규 유저 적응 지원 및 채팅 관리</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-name">🐎 기병 / 백성 (Citizen) <span class="rank-badge">일반 멤버</span></div>
+          <div class="rank-desc">채팅, 음성 통화, 게임 및 이벤트에 자유롭게 참여</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <h2 class="sec-title">제국 기본 법전</h2>
+      <p class="sec-desc">모두가 편하게 놀기 위한 최소한의 약속입니다.</p>
+      <div class="rule-grid">
+        <div class="card">
+          <div class="rule-num">RULE 01</div>
+          <h3>상호 존중</h3>
+          <p>비하, 욕설, 과도한 도발 없이 서로 예의를 지켜주세요.</p>
+        </div>
+        <div class="card">
+          <div class="rule-num">RULE 02</div>
+          <h3>도배 &amp; 홍보 금지</h3>
+          <p>채팅 도배나 허가받지 않은 타 서버 홍보는 제재됩니다.</p>
+        </div>
+        <div class="card">
+          <div class="rule-num">RULE 03</div>
+          <h3>채널 목적 준수</h3>
+          <p>잡담, 사진, 게임 등 각 채널의 주제에 맞게 사용해 주세요.</p>
+        </div>
+        <div class="card">
+          <div class="rule-num">RULE 04</div>
+          <h3>분쟁은 관리진에게</h3>
+          <p>문제가 생기면 싸우지 말고 즉시 관리진에게 알려주세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="sec-title">자주 묻는 질문</h2>
+      <p class="sec-desc">들어오기 전에 궁금한 점들을 모아뒀습니다.</p>
+      <div class="faq-list">
+        <details>
+          <summary>누구나 무료로 들어갈 수 있나요?</summary>
+          <p>네, 가입 조건 없이 초대 링크만 누르면 누구나 무료로 입장할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>몽골제국 컨셉을 잘 몰라도 괜찮나요?</summary>
+          <p>전혀 상관없습니다. 기본은 자유로운 친목·게임 서버라서 편하게 채팅하고 노시면 됩니다.</p>
+        </details>
+        <details>
+          <summary>계급은 어떻게 올리나요?</summary>
+          <p>채팅·음성 활동량, 이벤트 참여도, 서버 기여도를 기준으로 관리진이 승진시켜 드립니다.</p>
+        </details>
+      </div>
+    </section>
+
     <section>
       <div class="cta-box">
         <h2>초원의 문이 열렸습니다</h2>
-        <p>무료로 바로 입장할 수 있습니다.</p>
-        <a class="btn-primary" href="https://discord.gg/3ED648xHn" target="_blank" rel="noopener noreferrer">디스코드서버 참여하기</a>
+        <p>지금 바로 합류해서 제국의 일원이 되어보세요.</p>
+        <div class="actions">
+          <a class="btn-primary" href="https://discord.gg/3ED648xHn" target="_blank" rel="noopener noreferrer">디스코드서버 참여하기</a>
+          <button class="btn-ghost" type="button" id="copyInviteBtnBottom">링크 복사</button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>© 2026 Discord-Mongol-Empire</footer>
+
+  <script>
+    const INVITE_URL = "https://discord.gg/3ED648xHn";
+
+    function attachCopy(btnId, defaultLabel) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(INVITE_URL);
+          btn.textContent = "복사 완료!";
+        } catch {
+          btn.textContent = INVITE_URL;
+        }
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 1800);
+      });
+    }
+
+    attachCopy("copyInviteBtn", "초대 링크 복사");
+    attachCopy("copyInviteBtnBottom", "링크 복사");
+  </script>
 </body>
 </html>
