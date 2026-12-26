@@ -6,17 +6,18 @@
   <title>Discord-Mongol-Empire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #000000;
-      --surface: rgba(18, 22, 34, 0.72);
-      --surface-hover: rgba(28, 34, 52, 0.88);
+      --surface: rgba(16, 20, 32, 0.68);
+      --surface-strong: rgba(22, 27, 44, 0.85);
       --text: #f5f5f7;
       --sub: #a1a1a6;
       --border: rgba(255, 255, 255, 0.14);
       --blue: #0071e3;
-      --gold: #f5c451;
+      --green: #30d158;
+      --cyan: #64d2ff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,34 +28,44 @@
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
+    /* 배경 레이어 */
     .bg-photo {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -3;
       background: url("./assets/bg-mongol.png") center center / cover no-repeat;
-      transform: scale(1.03);
+      transform: scale(1.04);
+      filter: saturate(1.1) contrast(1.06);
     }
 
     .bg-shade {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       background:
-        radial-gradient(circle at 50% 25%, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.88) 70%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.94));
+        radial-gradient(circle at 50% 25%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.88) 72%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.94));
     }
 
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* 상단 네비게이션 */
     header {
       position: fixed;
       top: 0;
       width: 100%;
       height: 54px;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: saturate(180%) blur(18px);
-      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
       z-index: 50;
       display: flex;
@@ -63,14 +74,38 @@
 
     nav {
       width: 100%;
-      max-width: 1024px;
+      max-width: 1040px;
       padding: 0 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .brand { color: var(--text); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.3); }
+    }
+
     .links { display: flex; gap: 20px; align-items: center; }
     .links a { color: var(--sub); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
     .links a:hover { color: var(--text); }
@@ -83,6 +118,7 @@
       font-weight: 700;
     }
 
+    /* 히어로 섹션 */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -93,18 +129,33 @@
       padding: 110px 24px 70px;
     }
 
-    .eyebrow {
-      color: #d2d2d7;
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(16, 20, 32, 0.78);
+      border: 1px solid rgba(48, 209, 88, 0.35);
+      backdrop-filter: blur(12px);
+      font-size: 0.84rem;
+      color: #e5e5ea;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 1.8s infinite;
     }
 
     h1 {
-      font-size: clamp(2.4rem, 7vw, 5.2rem);
-      font-weight: 700;
+      font-size: clamp(2.4rem, 7.2vw, 5.4rem);
+      font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.05;
       margin-bottom: 18px;
@@ -114,10 +165,11 @@
     }
 
     .lead {
-      max-width: 600px;
+      max-width: 620px;
       color: #e5e5ea;
-      font-size: 1.12rem;
-      margin-bottom: 32px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      margin-bottom: 34px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
     }
 
     .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
@@ -132,12 +184,14 @@
       border: none;
       cursor: pointer;
       font-size: 0.98rem;
-      transition: transform 0.2s, background 0.2s;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 10px 30px rgba(0, 113, 227, 0.38);
     }
-    .btn-primary:hover { background: #0077ed; transform: scale(1.03); }
+    .btn-primary:hover { background: #0077ed; transform: scale(1.04); }
 
     .btn-ghost {
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       color: #fff;
       text-decoration: none;
@@ -145,20 +199,21 @@
       border-radius: 999px;
       cursor: pointer;
       font-size: 0.96rem;
-      transition: background 0.2s;
+      transition: background 0.2s, transform 0.2s;
     }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
 
+    /* 공통 섹션 */
     section {
-      max-width: 1024px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 88px 24px;
     }
 
     .sec-title {
       text-align: center;
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      font-weight: 700;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 800;
       letter-spacing: -0.03em;
       margin-bottom: 12px;
     }
@@ -166,62 +221,76 @@
     .sec-desc {
       text-align: center;
       color: var(--sub);
-      margin-bottom: 44px;
-      font-size: 1.05rem;
+      margin-bottom: 46px;
+      font-size: 1.04rem;
     }
 
+    /* 실시간 대시보드 카드 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px 26px;
+      text-align: center;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .stat-card:hover { transform: translateY(-4px); border-color: rgba(100, 210, 255, 0.45); }
+
+    .stat-label { font-size: 0.85rem; color: var(--sub); margin-bottom: 10px; font-weight: 600; }
+    .stat-value {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+    .stat-value.green { color: var(--green); }
+    .stat-sub { font-size: 0.8rem; color: var(--sub); margin-top: 6px; }
+
+    /* 3D 틸트 카드 그리드 */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
+      perspective: 1000px;
     }
 
-    .card {
+    .tilt-card {
       background: var(--surface);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 32px;
-      transition: background 0.25s, transform 0.25s;
-    }
-    .card:hover { background: var(--surface-hover); transform: translateY(-4px); }
-    .card h3 { margin-bottom: 10px; font-size: 1.22rem; }
-    .card p { color: var(--sub); line-height: 1.6; font-size: 0.95rem; }
-
-    /* 계급표 스타일 */
-    .rank-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      padding: 34px 30px;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, background 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
     }
 
-    .rank-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px 26px;
-      flex-wrap: wrap;
+    .tilt-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
     }
 
-    .rank-name { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-    .rank-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-    .badge-gold { background: rgba(245, 196, 81, 0.2); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.4); }
-    .rank-desc { color: var(--sub); font-size: 0.92rem; }
+    .tilt-card:hover::before { opacity: 1; }
+    .tilt-card:hover { background: var(--surface-strong); border-color: rgba(255, 255, 255, 0.28); }
+    .tilt-card .emoji { font-size: 1.9rem; margin-bottom: 14px; display: block; }
+    .tilt-card h3 { margin-bottom: 10px; font-size: 1.24rem; }
+    .tilt-card p { color: var(--sub); font-size: 0.95rem; }
 
-    /* 규칙 리스트 */
+    /* 규칙 그리드 */
     .rule-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -229,19 +298,19 @@
     }
 
     .rule-num {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #60a5fa;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cyan);
       margin-bottom: 8px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
     }
 
-    /* FAQ 아코디언 */
+    /* FAQ */
     .faq-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
@@ -263,30 +332,58 @@
       align-items: center;
     }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: '+'; font-size: 1.3rem; color: var(--sub); }
+    summary::after { content: '+'; font-size: 1.35rem; color: var(--sub); }
     details[open] summary::after { content: '−'; }
-    details p { color: var(--sub); margin-top: 12px; font-size: 0.94rem; line-height: 1.6; }
+    details p { color: var(--sub); margin-top: 12px; font-size: 0.94rem; }
 
     /* 하단 배너 */
     .cta-box {
-      background: var(--surface);
-      backdrop-filter: blur(20px);
+      background: var(--surface-strong);
+      backdrop-filter: blur(22px);
       border: 1px solid var(--border);
-      border-radius: 30px;
-      padding: 64px 28px;
+      border-radius: 32px;
+      padding: 68px 28px;
       text-align: center;
     }
-    .cta-box h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 12px; }
-    .cta-box p { color: var(--sub); margin-bottom: 28px; }
+    .cta-box h2 { font-size: clamp(1.8rem, 4vw, 2.9rem); margin-bottom: 12px; font-weight: 800; }
+    .cta-box p { color: var(--sub); margin-bottom: 30px; font-size: 1.05rem; }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 20px;
+      padding: 30px 20px;
       text-align: center;
       color: var(--sub);
-      font-size: 0.85rem;
-      background: rgba(0, 0, 0, 0.8);
+      font-size: 0.84rem;
+      background: rgba(0, 0, 0, 0.82);
     }
+
+    /* 등장 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* 복사 토스트 */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(255, 255, 255, 0.94);
+      color: #000;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 100;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 640px) {
       .links a:not(.pill-btn) { display: none; }
@@ -296,13 +393,17 @@
 <body>
   <div class="bg-photo" aria-hidden="true"></div>
   <div class="bg-shade" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
 
   <header>
     <nav>
-      <a class="brand" href="#">Discord-Mongol-Empire</a>
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Discord-Mongol-Empire
+      </a>
       <div class="links">
-        <a href="#about">소개</a>
-        <a href="#ranks">계급</a>
+        <a href="#live">실시간 현황</a>
+        <a href="#about">특징</a>
         <a href="#rules">규칙</a>
         <a href="#faq">FAQ</a>
         <a href="https://discord.gg/3ED648xHn" target="_blank" rel="noopener noreferrer" class="pill-btn">입국하기</a>
@@ -312,85 +413,93 @@
 
   <main>
     <section class="hero">
-      <div class="eyebrow">Mongol Empire Concept Server</div>
+      <div class="live-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="heroLiveText">실시간 서버 인원 불러오는 중...</span>
+      </div>
       <h1>Discord-Mongol-Empire</h1>
-      <p class="lead">몽골제국 컨셉 디스코드 커뮤니티. 계급, 소통, 이벤트가 있는 서버에 지금 합류하세요.</p>
+      <p class="lead">
+        끝없는 초원처럼 넓고 자유로운 몽골제국 컨셉 디스코드 커뮤니티.<br />
+        지금 접속 중인 멤버들과 함께 채팅, 게임, 이벤트를 즐겨보세요.
+      </p>
       <div class="actions">
         <a class="btn-primary" href="https://discord.gg/3ED648xHn" target="_blank" rel="noopener noreferrer">제국으로 입장하기</a>
         <button class="btn-ghost" type="button" id="copyInviteBtn">초대 링크 복사</button>
       </div>
     </section>
 
-    <section id="about">
-      <h2 class="sec-title">제국의 핵심</h2>
-      <p class="sec-desc">단순한 친목을 넘어, 컨셉과 자유로운 소통이 공존합니다.</p>
+    <section id="live" class="reveal">
+      <h2 class="sec-title">실시간 서버 현황</h2>
+      <p class="sec-desc">디스코드 초대 API와 연동되어 현재 인원 상태를 자동으로 표시합니다.</p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">현재 온라인</div>
+          <div class="stat-value green" id="onlineCount">--</div>
+          <div class="stat-sub">지금 접속 중인 인원</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">전체 멤버</div>
+          <div class="stat-value" id="memberCount">--</div>
+          <div class="stat-sub">제국에 합류한 총 인원</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">서버 이름</div>
+          <div class="stat-value" style="font-size:1.35rem; margin-top:10px;" id="guildName">몽골제국</div>
+          <div class="stat-sub" id="syncStatus">실시간 동기화 중</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <h2 class="sec-title">왜 여기인가요?</h2>
+      <p class="sec-desc">마우스를 카드 위에 올려보세요. 편하고 활발한 분위기를 그대로 담았습니다.</p>
       <div class="grid">
-        <article class="card">
-          <h3>👑 제국 계급</h3>
-          <p>활동과 기여도에 따라 역할과 계급이 올라가는 컨셉 서버입니다.</p>
+        <article class="tilt-card">
+          <span class="emoji">💬</span>
+          <h3>자유로운 채팅 &amp; 음성</h3>
+          <p>눈치 보지 않고 잡담, 짤 공유, 음성 통화까지 언제든 편하게 어울릴 수 있습니다.</p>
         </article>
-        <article class="card">
-          <h3>💬 채팅 &amp; 음성</h3>
-          <p>잡담, 게임, 음성 채널에서 편하게 어울릴 수 있습니다.</p>
+        <article class="tilt-card">
+          <span class="emoji">🎮</span>
+          <h3>게임 파티 &amp; 내전</h3>
+          <p>혼자 하기 심심할 때 바로 파티를 구하고, 정기적인 내전과 미니게임을 함께 즐깁니다.</p>
         </article>
-        <article class="card">
-          <h3>⚔️ 이벤트</h3>
-          <p>내전, 미니게임, 서버 행사로 사람을 모으고 함께 즐깁니다.</p>
+        <article class="tilt-card">
+          <span class="emoji">🔥</span>
+          <h3>활발한 커뮤니티 이벤트</h3>
+          <p>새로운 사람을 환영하는 분위기와 다양한 이벤트로 매일 활기가 넘치는 서버입니다.</p>
         </article>
       </div>
     </section>
 
-    <section id="ranks">
-      <h2 class="sec-title">제국 계급표</h2>
-      <p class="sec-desc">누구나 백성으로 시작해 활약에 따라 높은 지위에 오를 수 있습니다.</p>
-      <div class="rank-list">
-        <div class="rank-item">
-          <div class="rank-name">👑 대칸 (Great Khan) <span class="rank-badge badge-gold">서버 총괄</span></div>
-          <div class="rank-desc">제국의 최고 통치자이자 서버 운영 총책임자</div>
-        </div>
-        <div class="rank-item">
-          <div class="rank-name">🦅 만호장 (Tumen) <span class="rank-badge">최고 간부</span></div>
-          <div class="rank-desc">서버 관리, 대형 이벤트 기획 및 제국 질서 유지</div>
-        </div>
-        <div class="rank-item">
-          <div class="rank-name">🛡️ 천호장 (Mingghan) <span class="rank-badge">관리진</span></div>
-          <div class="rank-desc">채널 안내, 신규 유저 적응 지원 및 채팅 관리</div>
-        </div>
-        <div class="rank-item">
-          <div class="rank-name">🐎 기병 / 백성 (Citizen) <span class="rank-badge">일반 멤버</span></div>
-          <div class="rank-desc">채팅, 음성 통화, 게임 및 이벤트에 자유롭게 참여</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="rules">
-      <h2 class="sec-title">제국 기본 법전</h2>
-      <p class="sec-desc">모두가 편하게 놀기 위한 최소한의 약속입니다.</p>
+    <section id="rules" class="reveal">
+      <h2 class="sec-title">기본 약속</h2>
+      <p class="sec-desc">모두가 기분 좋게 놀 수 있도록 최소한의 규칙만 지킵니다.</p>
       <div class="rule-grid">
-        <div class="card">
+        <div class="tilt-card">
           <div class="rule-num">RULE 01</div>
           <h3>상호 존중</h3>
           <p>비하, 욕설, 과도한 도발 없이 서로 예의를 지켜주세요.</p>
         </div>
-        <div class="card">
+        <div class="tilt-card">
           <div class="rule-num">RULE 02</div>
           <h3>도배 &amp; 홍보 금지</h3>
           <p>채팅 도배나 허가받지 않은 타 서버 홍보는 제재됩니다.</p>
         </div>
-        <div class="card">
+        <div class="tilt-card">
           <div class="rule-num">RULE 03</div>
-          <h3>채널 목적 준수</h3>
-          <p>잡담, 사진, 게임 등 각 채널의 주제에 맞게 사용해 주세요.</p>
+          <h3>채널 주제 준수</h3>
+          <p>잡담, 사진, 게임 등 각 채널의 목적에 맞게 사용해 주세요.</p>
         </div>
-        <div class="card">
+        <div class="tilt-card">
           <div class="rule-num">RULE 04</div>
-          <h3>분쟁은 관리진에게</h3>
-          <p>문제가 생기면 싸우지 말고 즉시 관리진에게 알려주세요.</p>
+          <h3>문제는 바로 제보</h3>
+          <p>분쟁이 생기면 직접 싸우지 말고 관리진에게 알려주세요.</p>
         </div>
       </div>
     </section>
 
-    <section id="faq">
+    <section id="faq" class="reveal">
       <h2 class="sec-title">자주 묻는 질문</h2>
       <p class="sec-desc">들어오기 전에 궁금한 점들을 모아뒀습니다.</p>
       <div class="faq-list">
@@ -403,16 +512,16 @@
           <p>전혀 상관없습니다. 기본은 자유로운 친목·게임 서버라서 편하게 채팅하고 노시면 됩니다.</p>
         </details>
         <details>
-          <summary>계급은 어떻게 올리나요?</summary>
-          <p>채팅·음성 활동량, 이벤트 참여도, 서버 기여도를 기준으로 관리진이 승진시켜 드립니다.</p>
+          <summary>실시간 인원수가 가끔 안 뜨면 왜 그런가요?</summary>
+          <p>브라우저 보안 정책이나 디스코드 응답 지연 때문에 잠시 표시되지 않을 수 있으며, 새로고침하면 다시 불러옵니다.</p>
         </details>
       </div>
     </section>
 
-    <section>
+    <section class="reveal">
       <div class="cta-box">
         <h2>초원의 문이 열렸습니다</h2>
-        <p>지금 바로 합류해서 제국의 일원이 되어보세요.</p>
+        <p>지금 바로 합류해서 새로운 멤버들과 함께 어울려 보세요.</p>
         <div class="actions">
           <a class="btn-primary" href="https://discord.gg/3ED648xHn" target="_blank" rel="noopener noreferrer">디스코드서버 참여하기</a>
           <button class="btn-ghost" type="button" id="copyInviteBtnBottom">링크 복사</button>
@@ -423,8 +532,51 @@
 
   <footer>© 2026 Discord-Mongol-Empire</footer>
 
+  <div class="toast" id="toast">초대 링크가 복사되었습니다!</div>
+
   <script>
-    const INVITE_URL = "https://discord.gg/3ED648xHn";
+    const INVITE_CODE = "3ED648xHn";
+    const INVITE_URL = `https://discord.gg/${INVITE_CODE}`;
+
+    // 1. 실시간 디스코드 인원수 불러오기
+    async function fetchDiscordStats() {
+      const heroText = document.getElementById("heroLiveText");
+      const onlineEl = document.getElementById("onlineCount");
+      const memberEl = document.getElementById("memberCount");
+      const guildEl = document.getElementById("guildName");
+      const syncEl = document.getElementById("syncStatus");
+
+      try {
+        const res = await fetch(`https://discord.com/api/v9/invites/${INVITE_CODE}?with_counts=true`);
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+
+        const online = data.approximate_presence_count ?? 0;
+        const total = data.approximate_member_count ?? 0;
+        const name = data.guild?.name || "몽골제국";
+
+        onlineEl.textContent = `${online.toLocaleString()}명`;
+        memberEl.textContent = `${total.toLocaleString()}명`;
+        guildEl.textContent = name;
+        heroText.textContent = `온라인 ${online.toLocaleString()}명 · 전체 ${total.toLocaleString()}명`;
+        syncEl.textContent = "방금 업데이트됨";
+      } catch {
+        onlineEl.textContent = "LIVE";
+        memberEl.textContent = "열림";
+        heroText.textContent = "디스코드 서버 입장 가능";
+        syncEl.textContent = "링크로 바로 접속하세요";
+      }
+    }
+    fetchDiscordStats();
+    setInterval(fetchDiscordStats, 60000);
+
+    // 2. 초대 링크 복사 + 토스트
+    const toast = document.getElementById("toast");
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
 
     function attachCopy(btnId, defaultLabel) {
       const btn = document.getElementById(btnId);
@@ -433,17 +585,76 @@
         try {
           await navigator.clipboard.writeText(INVITE_URL);
           btn.textContent = "복사 완료!";
+          showToast("초대 링크가 복사되었습니다!");
         } catch {
-          btn.textContent = INVITE_URL;
+          showToast(INVITE_URL);
         }
-        setTimeout(() => {
-          btn.textContent = defaultLabel;
-        }, 1800);
+        setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
       });
     }
-
     attachCopy("copyInviteBtn", "초대 링크 복사");
     attachCopy("copyInviteBtnBottom", "링크 복사");
+
+    // 3. 3D 틸트 카드 효과
+    document.querySelectorAll(".tilt-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y / rect.height) - 0.5) * -10;
+        const rotateY = ((x / rect.width) - 0.5) * 10;
+        card.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
+        card.style.setProperty("--my", `${(y / rect.height) * 100}%`);
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0)";
+      });
+    });
+
+    // 4. 스크롤 등장 애니메이션
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("active");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // 5. 배경 파티클 애니메이션
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w, h, dots;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      dots = Array.from({ length: 42 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.5,
+        vy: Math.random() * 0.45 + 0.15,
+        vx: (Math.random() - 0.5) * 0.25,
+        a: Math.random() * 0.55 + 0.15
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        d.y -= d.vy;
+        d.x += d.vx;
+        if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(200, 225, 255, ${d.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    draw();
   </script>
 </body>
 </html>
