@@ -8,7 +8,11 @@ function signSession(payload, secret) {
 
 function parseCookies(header = "") {
   return Object.fromEntries(
-    header.split(";").map(v => v.trim().split("=")).filter(([k]) => k)
+    header
+      .split(";")
+      .map(v => v.trim().split("="))
+      .filter(([k, ...rest]) => k && rest.length > 0)
+      .map(([k, ...rest]) => [k, rest.join("=")])
   );
 }
 
@@ -102,7 +106,7 @@ export default async function handler(req, res) {
   );
 
   res.setHeader("Set-Cookie", [
-    `dme_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`,
+    "dme_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
     `dme_session=${sessionToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=604800`
   ]);
   res.redirect(302, `${siteUrl}/?verified=1`);
