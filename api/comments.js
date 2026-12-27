@@ -4,7 +4,8 @@ function verifySession(token, secret) {
   if (!token || !token.includes(".")) return null;
   const [data, sig] = token.split(".");
   const expected = crypto.createHmac("sha256", secret).update(data).digest("base64url");
-  if (sig !== expected) return null;
+  if (sig.length !== expected.length) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
   const payload = JSON.parse(Buffer.from(data, "base64url").toString("utf8"));
   if (!payload.exp || Date.now() > payload.exp) return null;
   return payload;
@@ -12,7 +13,11 @@ function verifySession(token, secret) {
 
 function parseCookies(header = "") {
   return Object.fromEntries(
-    header.split(";").map(v => v.trim().split("=")).filter(([k]) => k)
+    header
+      .split(";")
+      .map(v => v.trim().split("="))
+      .filter(([k, ...rest]) => k && rest.length > 0)
+      .map(([k, ...rest]) => [k, rest.join("=")])
   );
 }
 
