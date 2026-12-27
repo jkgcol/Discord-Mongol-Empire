@@ -102,6 +102,40 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     footer { border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; color: var(--sub); font-size: 0.84rem; }
+
+    /* 개인정보 수집·이용 동의 모달 */
+    .consent-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+      background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(10px);
+    }
+    .consent-backdrop.open { display: flex; }
+    .consent-modal {
+      width: 100%; max-width: 480px;
+      background: rgba(20, 24, 36, 0.96); color: var(--text);
+      border: 1px solid var(--border); border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6); overflow: hidden;
+    }
+    .consent-head {
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+      font-size: 1.05rem; font-weight: 800;
+    }
+    .consent-body { padding: 18px 22px; font-size: 0.88rem; color: #d1d5db; line-height: 1.55; }
+    .consent-box {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.82rem;
+    }
+    .consent-check {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      margin-bottom: 10px; cursor: pointer; font-size: 0.86rem; color: var(--text);
+    }
+    .consent-foot {
+      display: flex; justify-content: flex-end; gap: 10px;
+      padding: 14px 22px; border-top: 1px solid var(--border);
+    }
+    .consent-foot button:disabled { opacity: 0.4; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -156,7 +190,7 @@
       <p class="sec-desc">Discord OAuth 로그인 후 댓글을 남길 수 있습니다.</p>
       <div class="panel-box" style="margin-bottom:18px;">
         <div class="actions" style="justify-content:flex-start;">
-          <a class="btn-primary" href="/api/auth/discord">Discord로 로그인 &amp; 역할 인증</a>
+          <a class="btn-primary" id="discordLoginBtn" href="/api/auth/discord">Discord로 로그인 &amp; 역할 인증</a>
           <span id="authStatus" class="chip">미인증 상태</span>
         </div>
         <form id="commentForm" style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
@@ -171,6 +205,36 @@
 
   <footer>© 2026 Discord-Mongol-Empire</footer>
   <div class="toast" id="toast">초대 링크가 복사되었습니다!</div>
+
+  <!-- 개인정보 수집·이용 동의서 모달 -->
+  <div class="consent-backdrop" id="consentBackdrop" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="consent-modal">
+      <div class="consent-head" id="consentTitle">개인정보 수집·이용 동의서</div>
+      <div class="consent-body">
+        <div class="consent-box">
+          <strong>1. 수집 항목</strong><br>
+          필수: Discord 고유 ID, 사용자명, 닉네임, 아바타/배너 (OAuth identify)<br>
+          처리 기록: 인증 상태, 역할 동기화 여부, 댓글 기록, 접속 시각
+        </div>
+        <div class="consent-box">
+          <strong>2. 이용 목적 및 보유 기간</strong><br>
+          몽골제국 Discord 서버 역할 부여·동기화 및 커뮤니티 운영 목적으로만 사용하며, 회원 탈퇴 또는 서비스 종료 시 지체 없이 파기합니다.
+        </div>
+        <label class="consent-check">
+          <input type="checkbox" id="consentRequired" />
+          <span><strong>[필수]</strong> 개인정보 수집 및 이용에 동의합니다. (동의를 거부할 수 있으나 로그인 및 역할 인증이 제한됩니다.)</span>
+        </label>
+        <label class="consent-check">
+          <input type="checkbox" id="consentOptional" />
+          <span>[선택] 서버 공지 및 이벤트 안내 수신에 동의합니다.</span>
+        </label>
+      </div>
+      <div class="consent-foot">
+        <button type="button" class="btn-ghost" id="consentCancelBtn" style="padding:10px 18px;">취소</button>
+        <button type="button" class="btn-primary" id="consentAgreeBtn" disabled style="padding:10px 22px;">동의하고 인증</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const INVITE_CODE = "3ED648xHn";
@@ -268,6 +332,52 @@
       const ratio = max > 0 ? (window.scrollY / max) * 100 : 0;
       document.getElementById("scrollBar").style.width = `${ratio}%`;
     }, { passive: true });
+
+    // 개인정보 수집·이용 동의 모달 제어
+    const discordLoginBtn = document.getElementById("discordLoginBtn");
+    const consentBackdrop = document.getElementById("consentBackdrop");
+    const consentRequired = document.getElementById("consentRequired");
+    const consentOptional = document.getElementById("consentOptional");
+    const consentCancelBtn = document.getElementById("consentCancelBtn");
+    const consentAgreeBtn = document.getElementById("consentAgreeBtn");
+
+    discordLoginBtn?.addEventListener("click", (e) => {
+      e.preventDefault();
+      consentRequired.checked = false;
+      consentOptional.checked = false;
+      consentAgreeBtn.disabled = true;
+      consentBackdrop.classList.add("open");
+    });
+
+    consentRequired?.addEventListener("change", () => {
+      consentAgreeBtn.disabled = !consentRequired.checked;
+    });
+
+    consentCancelBtn?.addEventListener("click", () => {
+      consentBackdrop.classList.remove("open");
+    });
+
+    consentBackdrop?.addEventListener("click", (e) => {
+      if (e.target === consentBackdrop) consentBackdrop.classList.remove("open");
+    });
+
+    consentAgreeBtn?.addEventListener("click", async () => {
+      if (!consentRequired.checked) return;
+      consentAgreeBtn.disabled = true;
+      consentAgreeBtn.textContent = "이동 중...";
+      try {
+        await fetch("/api/consent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            agreedAt: new Date().toISOString(),
+            marketingAgreed: Boolean(consentOptional.checked),
+            version: "2026-12-v1"
+          })
+        });
+      } catch {}
+      window.location.href = discordLoginBtn.getAttribute("href");
+    });
   </script>
 </body>
 </html>
