@@ -1,272 +1,273 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>몽골제국 — Discord 인증 & 커뮤니티</title>
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Discord-Mongol-Empire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0d12;
-      --panel: rgba(255, 255, 255, 0.06);
+      --bg: #000000;
+      --surface: rgba(16, 20, 32, 0.72);
+      --surface-strong: rgba(22, 28, 46, 0.88);
+      --text: #f5f5f7;
+      --sub: #a1a1a6;
       --border: rgba(255, 255, 255, 0.14);
-      --text: #f4f6fb;
-      --muted: #9aa3b2;
-      --accent: #2563eb;
-      --glass: rgba(255, 255, 255, 0.88);
-      --glass-border: rgba(255, 255, 255, 0.65);
-      --ink: #111827;
+      --blue: #0071e3;
+      --green: #30d158;
+      --cyan: #64d2ff;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 20% 0%, #1d2942 0%, var(--bg) 55%);
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
       color: var(--text);
-      display: flex;
-      justify-content: center;
-      padding: 40px 16px;
+      overflow-x: hidden;
+      line-height: 1.6;
     }
-    .wrap { width: 100%; max-width: 780px; }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      backdrop-filter: blur(14px);
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--green));
+      z-index: 120;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
-    .btn {
-      border: 0;
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+    .bg-photo {
+      position: fixed; inset: -4%; z-index: -3;
+      background: url("./assets/bg-mongol.png") center center / cover no-repeat;
+      transform: translate3d(0, 0, 0) scale(1.06);
+      filter: saturate(1.12) contrast(1.06);
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-ghost { background: rgba(255,255,255,0.1); color: var(--text); border: 1px solid var(--border); }
-    .badge {
-      font-size: 12px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
+    .bg-shade {
+      position: fixed; inset: 0; z-index: -2;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.88) 72%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.95));
     }
-    textarea {
-      width: 100%;
-      min-height: 88px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.35);
-      color: var(--text);
-      padding: 12px 14px;
-      resize: vertical;
+    header {
+      position: fixed; top: 0; width: 100%; height: 54px;
+      background: rgba(0, 0, 0, 0.65); backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border); z-index: 60;
+      display: flex; justify-content: center;
     }
-    .row { display: flex; justify-content: flex-end; margin-top: 10px; }
-    .comment {
-      margin-top: 12px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
+    nav {
+      width: 100%; max-width: 1040px; padding: 0 24px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .comment-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-
-    /* iOS 화이트 아크릴 동의 모달 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(10px);
-      z-index: 9999;
+    .brand { color: var(--text); text-decoration: none; font-weight: 800; font-size: 0.95rem; }
+    .links { display: flex; gap: 18px; align-items: center; }
+    .links a { color: var(--sub); text-decoration: none; font-size: 0.82rem; }
+    .pill-btn { background: #fff; color: #000 !important; padding: 6px 14px; border-radius: 999px; font-weight: 700; }
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 112px 24px 72px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 500px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      color: var(--ink);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
+    h1 {
+      font-size: clamp(2.4rem, 7.2vw, 5.4rem); font-weight: 800; letter-spacing: -0.04em;
+      margin-bottom: 18px; background: linear-gradient(180deg, #ffffff 0%, #c7d2fe 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 22px;
-      border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+    .lead { max-width: 640px; color: #e5e5ea; font-size: clamp(1rem, 2vw, 1.2rem); margin-bottom: 34px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--blue); color: #fff; text-decoration: none; padding: 14px 30px;
+      border-radius: 999px; font-weight: 700; border: none; cursor: pointer;
     }
-    .modal-head h2 { margin: 0; font-size: 17px; }
-    .modal-body { padding: 18px 22px; max-height: 65vh; overflow-y: auto; font-size: 13px; line-height: 1.55; }
-    .box {
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(17, 24, 39, 0.1);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
+    .btn-ghost {
+      background: rgba(0, 0, 0, 0.55); border: 1px solid var(--border); color: #fff;
+      padding: 14px 24px; border-radius: 999px; cursor: pointer;
     }
-    .box strong { display: block; margin-bottom: 4px; }
-    .check {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 11px 13px;
-      border-radius: 14px;
-      background: #fff;
-      border: 1px solid rgba(17, 24, 39, 0.12);
-      margin-bottom: 10px;
-      cursor: pointer;
+    section { max-width: 1040px; margin: 0 auto; padding: 84px 24px; }
+    .sec-title { text-align: center; font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 800; margin-bottom: 10px; }
+    .sec-desc { text-align: center; color: var(--sub); margin-bottom: 36px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .stat-card, .panel-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px;
     }
-    .modal-foot {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      padding: 14px 22px;
-      border-top: 1px solid rgba(17, 24, 39, 0.08);
-      background: rgba(255, 255, 255, 0.65);
+    .stat-card { text-align: center; }
+    .stat-value { font-size: 2.2rem; font-weight: 800; }
+    .stat-value.green { color: var(--green); }
+    .chip {
+      font-size: 0.82rem; padding: 6px 12px; border-radius: 999px;
+      background: rgba(100, 210, 255, 0.14); border: 1px solid rgba(100, 210, 255, 0.35); color: #dff5ff;
     }
-    .btn-dark { background: #111827; color: #fff; }
-    .btn-dark:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-light { background: #fff; color: #111827; border: 1px solid rgba(17, 24, 39, 0.16); }
-    .err { color: #b91c1c; font-size: 12px; margin-top: 6px; display: none; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 780px; margin: 0 auto; }
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #fff; color: #000; padding: 12px 22px; border-radius: 999px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 130;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer { border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; color: var(--sub); font-size: 0.84rem; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
+  <div class="scroll-progress" id="scrollBar"></div>
+  <div class="bg-photo" id="bgPhoto"></div>
+  <div class="bg-shade"></div>
+
+  <header>
+    <nav>
+      <a class="brand" href="#">Discord-Mongol-Empire</a>
+      <div class="links">
+        <a href="#live">실시간 현황</a>
+        <a href="#community">인증 &amp; 댓글</a>
+        <a href="https://discord.gg/3ED648xHn" target="_blank" rel="noopener noreferrer" class="pill-btn">입국하기</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="chip" id="heroLiveText" style="margin-bottom:18px;">실시간 서버 인원 불러오는 중...</div>
+      <h1>Discord-Mongol-Empire</h1>
+      <p class="lead">몽골제국 컨셉 디스코드 커뮤니티. 로그인 인증 시 역할 동기화와 댓글 기능을 제공합니다.</p>
       <div class="actions">
-        <button id="discordLoginBtn" class="btn btn-primary" type="button">
-          Discord로 로그인 &amp; 역할 인증
-        </button>
-        <span id="syncBadge" class="badge" style="display:none;">사이트 인증 완료 (역할 동기화됨)</span>
+        <a class="btn-primary" href="https://discord.gg/3ED648xHn" target="_blank" rel="noopener noreferrer">제국으로 입장하기</a>
+        <button class="btn-ghost" type="button" id="copyInviteBtn">초대 링크 복사</button>
+        <button class="btn-ghost" type="button" id="refreshStatsBtn">인원 새로고침</button>
       </div>
+    </section>
 
-      <textarea id="commentInput" placeholder="인증된 회원만 댓글을 남길 수 있습니다..."></textarea>
-      <div class="row">
-        <button id="commentSubmit" class="btn btn-ghost" type="button">댓글 등록</button>
-      </div>
-
-      <div id="commentsList"></div>
-    </div>
-  </div>
-
-  <!-- 개인정보 수집·이용 동의서 모달 -->
-  <div id="consentBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="consentTitle">개인정보 수집·이용 동의서</h2>
-        <button id="consentClose" class="btn btn-light" type="button">닫기</button>
-      </div>
-      <div class="modal-body">
-        <div class="box">
-          <strong>1. 수집 항목</strong>
-          필수: Discord 사용자 ID, 사용자명, 닉네임, 아바타/배너(OAuth <code>identify</code>)<br />
-          처리 기록: 인증 상태, 역할 동기화 여부, 댓글 기록, 접속 IP/시각
+    <section id="live">
+      <h2 class="sec-title">실시간 서버 현황</h2>
+      <p class="sec-desc">디스코드 초대 API와 연동된 현재 인원입니다.</p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div>현재 온라인</div>
+          <div class="stat-value green" id="onlineCount">--</div>
         </div>
-        <div class="box">
-          <strong>2. 이용 목적 및 보유 기간</strong>
-          몽골제국 서버 역할 부여·동기화 및 커뮤니티 운영. 회원 탈퇴 또는 서비스 종료 시 지체 없이 파기합니다.
+        <div class="stat-card">
+          <div>전체 멤버</div>
+          <div class="stat-value" id="memberCount">--</div>
         </div>
-        <div class="box">
-          <strong>3. 동의 거부 권리</strong>
-          동의를 거부할 수 있으나, 필수 항목 미동의 시 로그인 및 역할 인증이 제한됩니다.
+        <div class="stat-card">
+          <div>서버 이름</div>
+          <div class="stat-value" style="font-size:1.4rem; margin-top:10px;" id="guildName">몽골제국</div>
         </div>
+      </div>
+    </section>
 
-        <label class="check">
-          <input id="reqConsent" type="checkbox" />
-          <span><strong>[필수]</strong> 개인정보 수집 및 이용에 동의합니다. (v2026-12-v1)</span>
-        </label>
-        <label class="check">
-          <input id="optConsent" type="checkbox" />
-          <span>[선택] 서버 공지 및 이벤트 안내 수신에 동의합니다.</span>
-        </label>
-        <div id="consentErr" class="err">필수 항목에 동의해야 인증을 진행할 수 있습니다.</div>
+    <section id="community">
+      <h2 class="sec-title">회원 인증 &amp; 댓글</h2>
+      <p class="sec-desc">Discord OAuth 로그인 후 댓글을 남길 수 있습니다.</p>
+      <div class="panel-box" style="margin-bottom:18px;">
+        <div class="actions" style="justify-content:flex-start;">
+          <a class="btn-primary" href="/api/auth/discord">Discord로 로그인 &amp; 역할 인증</a>
+          <span id="authStatus" class="chip">미인증 상태</span>
+        </div>
+        <form id="commentForm" style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <input id="commentInput" type="text" maxlength="500" placeholder="인증된 회원만 댓글을 남길 수 있습니다..."
+            style="flex:1; min-width:220px; padding:12px 16px; border-radius:14px; border:1px solid var(--border); background:rgba(0,0,0,0.45); color:#fff;" />
+          <button class="btn-ghost" type="submit">댓글 등록</button>
+        </form>
       </div>
-      <div class="modal-foot">
-        <button id="consentCancel" class="btn btn-light" type="button">취소</button>
-        <button id="consentAgree" class="btn btn-dark" type="button" disabled>동의하고 Discord 인증</button>
-      </div>
-    </div>
-  </div>
+      <div id="commentList" class="faq-list"></div>
+    </section>
+  </main>
+
+  <footer>© 2026 Discord-Mongol-Empire</footer>
+  <div class="toast" id="toast">초대 링크가 복사되었습니다!</div>
 
   <script>
-    (function () {
-      const CONSENT_VERSION = '2026-12-v1';
-      const AUTH_START_URL = '/api/auth/discord'; // 기존 OAuth 시작 경로와 동일하게 유지
+    const INVITE_CODE = "3ED648xHn";
+    const ALLOWED_INVITE_URL = `https://discord.gg/${INVITE_CODE}`;
+    const toast = document.getElementById("toast");
+    let toastTimer;
 
-      const loginBtn = document.getElementById('discordLoginBtn');
-      const backdrop = document.getElementById('consentBackdrop');
-      const reqBox = document.getElementById('reqConsent');
-      const optBox = document.getElementById('optConsent');
-      const errEl = document.getElementById('consentErr');
-      const agreeBtn = document.getElementById('consentAgree');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
 
-      function openModal() {
-        reqBox.checked = false;
-        optBox.checked = false;
-        errEl.style.display = 'none';
-        agreeBtn.disabled = true;
-        backdrop.classList.add('open');
+    async function fetchDiscordStats(forceToast = false) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const res = await fetch(`https://discord.com/api/v9/invites/${INVITE_CODE}?with_counts=true`, {
+          signal: controller.signal, cache: "no-store"
+        });
+        if (!res.ok) throw new Error("API");
+        const data = await res.json();
+        const online = Number(data.approximate_presence_count ?? 0);
+        const total = Number(data.approximate_member_count ?? 0);
+        document.getElementById("onlineCount").textContent = `${online.toLocaleString()}명`;
+        document.getElementById("memberCount").textContent = `${total.toLocaleString()}명`;
+        document.getElementById("guildName").textContent = String(data.guild?.name || "몽골제국").slice(0, 40);
+        document.getElementById("heroLiveText").textContent = `온라인 ${online.toLocaleString()}명 · 전체 ${total.toLocaleString()}명`;
+        if (forceToast) showToast("실시간 인원을 갱신했습니다.");
+      } catch {
+        document.getElementById("heroLiveText").textContent = "디스코드 서버 입장 가능";
+      } finally {
+        clearTimeout(timer);
       }
+    }
+    fetchDiscordStats();
+    setInterval(() => fetchDiscordStats(false), 60000);
 
-      function closeModal() {
-        backdrop.classList.remove('open');
+    document.getElementById("refreshStatsBtn")?.addEventListener("click", () => fetchDiscordStats(true));
+    document.getElementById("copyInviteBtn")?.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(ALLOWED_INVITE_URL); } catch {}
+      showToast("초대 링크가 복사되었습니다!");
+    });
+
+    async function loadComments() {
+      const list = document.getElementById("commentList");
+      if (!list) return;
+      try {
+        const r = await fetch("/api/comments", { cache: "no-store" });
+        const { comments = [] } = await r.json();
+        list.replaceChildren(...comments.map(c => {
+          const card = document.createElement("div");
+          card.className = "panel-box";
+          const head = document.createElement("div");
+          head.style.fontWeight = "700";
+          head.textContent = `${c.author_name} ${c.is_verified ? "· 사이트 인증" : ""}`;
+          const text = document.createElement("p");
+          text.style.margin = "8px 0 0";
+          text.textContent = c.body;
+          card.append(head, text);
+          return card;
+        }));
+      } catch {}
+    }
+    loadComments();
+
+    document.getElementById("commentForm")?.addEventListener("submit", async e => {
+      e.preventDefault();
+      const input = document.getElementById("commentInput");
+      const body = input.value.trim();
+      if (!body) return;
+      const r = await fetch("/api/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ body })
+      });
+      if (r.status === 401) {
+        showToast("먼저 Discord 로그인 & 인증을 완료해 주세요.");
+        return;
       }
+      if (r.ok) {
+        input.value = "";
+        showToast("댓글이 등록되었습니다!");
+        loadComments();
+      }
+    });
 
-      window.openConsentModal = openModal;
+    if (new URLSearchParams(location.search).get("verified") === "1") {
+      document.getElementById("authStatus").textContent = "사이트 인증 완료 (역할 동기화됨)";
+    }
 
-      loginBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openModal();
-      });
-
-      reqBox.addEventListener('change', () => {
-        agreeBtn.disabled = !reqBox.checked;
-        if (reqBox.checked) errEl.style.display = 'none';
-      });
-
-      document.getElementById('consentClose').addEventListener('click', closeModal);
-      document.getElementById('consentCancel').addEventListener('click', closeModal);
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) closeModal();
-      });
-
-      agreeBtn.addEventListener('click', async () => {
-        if (!reqBox.checked) {
-          errEl.style.display = 'block';
-          return;
-        }
-        agreeBtn.disabled = true;
-        agreeBtn.textContent = '저장 중...';
-
-        const payload = {
-          agreedAt: new Date().toISOString(),
-          marketingAgreed: Boolean(optBox.checked),
-          version: CONSENT_VERSION,
-        };
-
-        try {
-          await fetch('/api/consent', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-          localStorage.setItem('mongol_consent', JSON.stringify(payload));
-        } catch (_) {
-          // 동의 기록 실패 시에도 OAuth 진입을 막지 않으려면 유지
-        }
-
-        window.location.href = AUTH_START_URL;
-      });
-    })();
+    window.addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? (window.scrollY / max) * 100 : 0;
+      document.getElementById("scrollBar").style.width = `${ratio}%`;
+    }, { passive: true });
   </script>
 </body>
 </html>
